@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: shenkar-poll
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: ADMIN_KEY
+        sync: false # Render asks for this value when the blueprint is created

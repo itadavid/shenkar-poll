@@ -1,0 +1,33 @@
+{
+  "name": "shenkar-poll",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "questions": "node scripts/build-questions.mjs",
+    "dev": "npm run questions && vite",
+    "build": "npm run questions && tsc --noEmit && vite build",
+    "start": "node server/index.js",
+    "test": "npm run questions && node --test api/test/core.test.js",
+    "qr": "node scripts/make-qr.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "framer-motion": "^15.0.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
